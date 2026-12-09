@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261006b" />
+  <link rel="stylesheet" href="site.css?v=20261209a" />
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,10 +72,22 @@
             </div>
           </div>
 
-          <figure class="hero-figure" data-enter style="--d: 0.45s">
-            <div class="limb" data-limb role="img" aria-label="A prosthetic leg walking on a treadmill, drawn as a field of dots, with live knee and ankle angles and scrolling joint-angle traces"></div>
+          <figure class="hero-figure hero-photo" data-enter style="--d: 0.45s">
+            <div class="hero-photo-stage">
+              <span class="hero-photo-ticks" aria-hidden="true"></span>
+              <img
+                src="assets/optimized/images/profile/gait-lab-960.jpg"
+                srcset="assets/optimized/images/profile/gait-lab-480.jpg 480w, assets/optimized/images/profile/gait-lab-720.jpg 720w, assets/optimized/images/profile/gait-lab-960.jpg 960w, assets/optimized/images/profile/gait-lab.jpg 1200w"
+                sizes="(max-width: 860px) min(92vw, 480px), 440px"
+                alt="Berk Kasimcan smiling on an instrumented treadmill in the gait lab, wearing a black Vanderbilt quarter-zip"
+                width="1200"
+                height="1800"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
             <figcaption class="fig-caption">
-              <span class="fig-title"><b>Fig. 1</b> How do we walk?</span>
+              <span class="fig-title"><b>Fig. 1</b> In the gait lab · Vanderbilt</span>
             </figcaption>
           </figure>
         </div>
@@ -91,24 +103,11 @@
 
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="wrap about-grid">
-          <figure class="portrait" data-reveal="scale">
-            <div class="portrait-stage">
-              <span class="portrait-ticks" aria-hidden="true"></span>
-              <div class="portrait-frame" data-parallax>
-                <img
-                  src="assets/optimized/images/profile/IMG_0313-960.jpg"
-                  srcset="assets/optimized/images/profile/IMG_0313-480.jpg 384w, assets/optimized/images/profile/IMG_0313-720.jpg 576w, assets/optimized/images/profile/IMG_0313-960.jpg 768w, assets/optimized/images/profile/IMG_0313-1440.jpg 1152w, assets/optimized/images/profile/IMG_0313.jpg 1440w"
-                  sizes="(max-width: 560px) 340px, 500px"
-                  alt="Portrait of Berk Kasimcan smiling in a brown corduroy jacket"
-                  width="1440"
-                  height="1800"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='assets/optimized/images/profile/IMG_0313.jpg';"
-                />
-              </div>
-            </div>
-            <figcaption><span>Berk Kasimcan</span><span>Nashville, TN</span></figcaption>
+          <figure class="gait-panel on-stage" data-reveal="scale">
+            <div class="limb" data-limb role="img" aria-label="A prosthetic leg walking on a treadmill, drawn as a field of dots, with live knee and ankle angles and scrolling joint-angle traces"></div>
+            <figcaption class="fig-caption">
+              <span class="fig-title"><b>Fig. 2</b> How do we walk?</span>
+            </figcaption>
           </figure>
 
           <div>
@@ -297,8 +296,8 @@
     </footer>
   </div>
 
-  <script src="script.js?v=20261006b" defer></script>
-  <script type="module" src="limb.js?v=20261006b"></script>
-  <script type="module" src="blackhole.js?v=20261006b"></script>
+  <script src="script.js?v=20261209a" defer></script>
+  <script type="module" src="limb.js?v=20261209a"></script>
+  <script type="module" src="blackhole.js?v=20261209a"></script>
 </body>
 </html>

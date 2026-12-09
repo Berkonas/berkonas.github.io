@@ -945,6 +945,71 @@ main {
   color: var(--accent);
 }
 
+/* The intro photo is shown whole: no crop, natural 2:3 aspect, sized by the
+   viewport height so the full frame fits on screen. */
+.hero-photo {
+  justify-self: end;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.hero-photo-stage {
+  position: relative;
+  margin: 12px;
+}
+
+.hero-photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(calc(100svh - 250px), 720px);
+  min-height: 360px;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.8), 0 0 0 1px var(--stage-line);
+  background: var(--stage-2);
+}
+
+/* Registration ticks around the photo, like crop marks on a drawing sheet. */
+.hero-photo-ticks {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  --t: var(--on-stage);
+  background: linear-gradient(var(--t), var(--t)) 0 0 / 14px 1px, linear-gradient(var(--t), var(--t)) 0 0 / 1px 14px,
+    linear-gradient(var(--t), var(--t)) 100% 0 / 14px 1px, linear-gradient(var(--t), var(--t)) 100% 0 / 1px 14px,
+    linear-gradient(var(--t), var(--t)) 0 100% / 14px 1px, linear-gradient(var(--t), var(--t)) 0 100% / 1px 14px,
+    linear-gradient(var(--t), var(--t)) 100% 100% / 14px 1px, linear-gradient(var(--t), var(--t)) 100% 100% / 1px 14px;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+}
+
+.hero-photo .fig-caption {
+  max-width: none;
+  margin: 8px 12px 0;
+}
+
+/* The walking prosthesis now lives beside About, on its own dark sheet. */
+.gait-panel {
+  position: sticky;
+  top: 110px;
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+.gait-panel .limb {
+  aspect-ratio: 1 / 1.05;
+  max-height: none;
+}
+
+.gait-panel .fig-caption {
+  max-width: none;
+  margin: 8px 0 0;
+}
+
 .hero-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -986,6 +1051,17 @@ main {
 
   .fig-caption {
     margin-left: 0;
+  }
+
+  .hero-photo {
+    justify-self: center;
+    margin-top: 28px;
+  }
+
+  .hero-photo img {
+    width: min(100%, 480px);
+    max-height: none;
+    min-height: 0;
   }
 }
 
@@ -1230,6 +1306,11 @@ main {
     position: relative;
     top: 0;
     max-width: 440px;
+  }
+  .gait-panel {
+    position: relative;
+    top: 0;
+    max-width: 520px;
   }
 }
 
