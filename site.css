@@ -10,8 +10,8 @@
      Chrome's auto-dark) must not invert a design that is already half black. */
   color-scheme: only light;
 
-  --paper: #f4f4f2;
-  --paper-2: #e8e8e5;
+  --paper: #f4f4f4;
+  --paper-2: #e8e8e8;
   --surface: #ffffff;
   --ink-rgb: 10 10 10;
   --ink: rgb(var(--ink-rgb));
@@ -24,7 +24,7 @@
   --stage: rgb(var(--stage-rgb));
   --stage-2: #141414;
   --stage-3: #1f1f1f;
-  --on-stage-rgb: 245 245 244;
+  --on-stage-rgb: 245 245 245;
   --on-stage: rgb(var(--on-stage-rgb));
   --on-stage-2: #c2c2c2;
   --on-stage-muted: #8f8f8f;
@@ -39,7 +39,6 @@
   --accent: rgb(var(--accent-rgb));
   --accent-soft: #fde4e8;
   --accent-ink: #b22234;
-  --accent-velvet: linear-gradient(135deg, #f2566d 0%, #e8304b 42%, #b22234 78%, #8c1426 100%);
 
   /* The old blueprint blue, now a neutral silver for lines and drawings. */
   --blue-rgb: 196 198 204;
@@ -48,8 +47,15 @@
   --grid-minor: rgb(var(--blue-rgb) / 0.04);
   --grid-major: rgb(var(--blue-rgb) / 0.08);
 
-  /* Brushed metal, for accent words on the dark stages. */
-  --metal-dark: linear-gradient(180deg, #ffffff 0%, #d9d9d9 45%, #8f8f8f 100%);
+
+  /* Type scale (rem). Every plain font-size snaps to one of these. */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -106,6 +112,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.62;
@@ -184,25 +191,31 @@ button {
 
 .mono {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-}
-
-.serif {
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-sm);
 }
 
 .eyebrow {
   display: block;
   margin: 0 0 16px;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 500;
   color: var(--muted);
 }
 
 .on-stage .eyebrow {
   color: var(--on-stage-muted);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 .display {
@@ -255,7 +268,7 @@ button {
   background: var(--ink);
   color: var(--paper);
   font-weight: 500;
-  font-size: 0.98rem;
+  font-size: var(--fs-base);
   letter-spacing: -0.01em;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -363,7 +376,7 @@ button {
   gap: 10px;
   padding: 4px 0;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
@@ -377,7 +390,7 @@ button {
   background: var(--on-stage);
   color: var(--stage);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0;
   transition: transform 0.6s var(--ease);
@@ -414,7 +427,7 @@ button {
 .nav-links a {
   position: relative;
   padding: 8px 12px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 450;
   color: rgb(var(--on-stage-rgb) / 0.72);
   white-space: nowrap;
@@ -512,7 +525,7 @@ button {
 
   .nav-ready .nav-links a {
     padding: 14px 0;
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
     border-bottom: 1px solid var(--stage-line);
   }
 
@@ -531,6 +544,7 @@ button {
 
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -630,7 +644,7 @@ main {
 .hero {
   position: relative;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -651,7 +665,7 @@ main {
 
 .hero-kicker {
   margin: 0 0 20px;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 500;
   color: var(--on-stage-muted);
 }
@@ -721,14 +735,14 @@ main {
   margin: 8px 0 0 auto;
   padding-top: 14px;
   border-top: 1px solid var(--stage-line);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--on-stage-muted);
 }
 
 .fig-title {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--on-stage);
 }
 
@@ -753,7 +767,7 @@ main {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: max(520px, min(calc(100svh - 150px), 1000px));
+  max-height: max(520px, min(calc(100dvh - 150px), 1000px));
   border-radius: var(--radius-sm);
   background: var(--stage-2);
 }
@@ -763,7 +777,7 @@ main {
   margin: 12px 0 0;
   padding: 0;
   border: 0;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--on-stage-muted);
 }
 
@@ -784,7 +798,7 @@ main {
 .gait-panel .fig-caption {
   max-width: none;
   margin: 8px 0 0;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--on-stage-muted);
 }
 
@@ -792,7 +806,7 @@ main {
   display: grid;
   max-width: 34em;
   margin: clamp(40px, 5vw, 56px) 0 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 .hero-meta > div {
@@ -917,7 +931,7 @@ main {
   background: linear-gradient(90deg, #6f6f6f 0%, #262626 52%, #0a0a0a 100%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--on-stage);
 }
 
@@ -1048,7 +1062,7 @@ main {
   gap: 12px;
   margin-top: 14px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -1174,7 +1188,7 @@ main {
   justify-content: space-between;
   gap: 12px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -1189,7 +1203,7 @@ main {
 .work-card p {
   margin: 0;
   color: var(--ink-2);
-  font-size: 0.97rem;
+  font-size: var(--fs-base);
   line-height: 1.55;
 }
 
@@ -1199,7 +1213,7 @@ main {
   gap: 8px;
   margin-top: 6px;
   font-weight: 500;
-  font-size: 0.93rem;
+  font-size: var(--fs-sm);
   color: var(--ink);
 }
 
@@ -1245,7 +1259,7 @@ main {
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
   background: transparent;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
@@ -1265,7 +1279,7 @@ main {
 .filter-chip .count {
   margin-left: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   opacity: 0.6;
 }
 
@@ -1285,7 +1299,7 @@ main {
 
 .project-model {
   position: relative;
-  background: radial-gradient(80% 90% at 50% 40%, var(--surface) 0%, var(--paper-2) 100%);
+  background: var(--paper-2);
 }
 
 .project-model canvas {
@@ -1312,7 +1326,7 @@ main {
   background: rgb(255 255 255 / 0.92);
   color: var(--ink);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   cursor: pointer;
   box-shadow: var(--shadow-1);
@@ -1331,7 +1345,7 @@ main {
 
 .model-launch small {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -1363,7 +1377,7 @@ main {
   display: grid;
   place-items: center;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -1375,7 +1389,7 @@ main {
   padding: 7px 12px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--line);
   -webkit-backdrop-filter: blur(8px);
@@ -1474,6 +1488,7 @@ main {
 
   .sheet-panel {
     max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
     border-radius: var(--radius-lg);
     transform: translateY(40px) scale(0.98);
     opacity: 0;
@@ -1545,14 +1560,14 @@ main {
   padding: 5px 11px;
   border-radius: var(--radius-pill);
   background: var(--paper-2);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 
 .project-meta-line {
   margin: 0 0 6px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -1618,7 +1633,7 @@ main {
 .project-section-title {
   margin: 30px 0 12px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--accent-ink);
 }
@@ -1671,13 +1686,13 @@ main {
 
 .project-subproject h5 {
   margin: 0 0 10px;
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   letter-spacing: -0.02em;
 }
 
 .project-subproject p {
   margin: 0 0 10px;
-  font-size: 0.93rem;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
@@ -1698,7 +1713,7 @@ main {
   background: var(--ink);
   color: var(--on-stage);
   font-weight: 500;
-  font-size: 0.93rem;
+  font-size: var(--fs-sm);
   transition: background-color 0.3s;
 }
 
@@ -1773,7 +1788,7 @@ main {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -1808,7 +1823,7 @@ main {
   bottom: 18px;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -1920,7 +1935,7 @@ main {
   border: 1px solid var(--stage-line);
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--on-stage-muted);
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
@@ -1945,7 +1960,7 @@ main {
 
 .footer {
   padding: 28px 0 36px;
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
@@ -1997,7 +2012,7 @@ main {
   top: 100px;
   align-self: start;
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -2007,7 +2022,7 @@ main {
   display: block;
   margin-bottom: 10px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 400;
   color: var(--muted);
 }
@@ -2085,7 +2100,7 @@ main {
 
 .course-code {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -2096,7 +2111,7 @@ main {
 
 .course-card h3 {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: var(--fs-md);
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.02em;
@@ -2105,7 +2120,7 @@ main {
 .course-instructor,
 .course-school {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -2115,7 +2130,7 @@ main {
 
 .course-desc {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--on-stage-2);
 }
@@ -2137,12 +2152,12 @@ main {
   border-radius: var(--radius-pill);
   background: var(--paper-2);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
 }
 
 .course-hint {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -2328,7 +2343,7 @@ main {
 .facts dt {
   padding-top: 3px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -2411,7 +2426,7 @@ main {
 
 /* App screenshots sit on a mat, like a window on a desk. */
 .tile-media.is-screen {
-  background: linear-gradient(160deg, var(--stage-3), var(--stage));
+  background: var(--stage-2);
 }
 
 .tile-media.is-screen img {
@@ -2433,7 +2448,7 @@ main {
 .tile-kicker {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -2454,7 +2469,7 @@ main {
 .tile p:not(.tile-kicker) {
   margin: 0;
   max-width: 40em;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.55;
   color: var(--ink-2);
 }
@@ -2464,7 +2479,7 @@ main {
   gap: 8px;
   margin-top: 6px;
   font-weight: 500;
-  font-size: 0.93rem;
+  font-size: var(--fs-sm);
 }
 
 .tile-more span {
@@ -2554,7 +2569,7 @@ main {
   left: 0;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.04em;
   color: var(--on-stage-faint);
 }
@@ -2574,7 +2589,7 @@ main {
   margin: 14px 0 0;
   padding: 10px 0 8px;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--on-stage-muted);
 }
 
@@ -2602,12 +2617,12 @@ main {
 
 .row-label b {
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: var(--fs-base);
   letter-spacing: -0.015em;
 }
 
 .row-label span {
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   color: var(--on-stage-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -2633,7 +2648,7 @@ main {
 }
 
 .is-degree .bar {
-  background: var(--accent-velvet);
+  background: var(--accent);
 }
 
 /* Still under way: solid up to today, dashed after, running off the chart. */
@@ -2649,7 +2664,7 @@ main {
 .row-date {
   justify-self: end;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--on-stage-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -2727,7 +2742,7 @@ main {
 }
 
 .beyond b {
-  font-size: 1.22rem;
+  font-size: var(--fs-lg);
   font-weight: 600;
   font-stretch: var(--wide);
   letter-spacing: -0.03em;
@@ -2735,7 +2750,7 @@ main {
 }
 
 .beyond span {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -2752,7 +2767,7 @@ main {
   }
 
   .beyond b {
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
   }
 }
 
@@ -2765,7 +2780,7 @@ main {
   flex-direction: column;
   justify-content: center;
   min-height: calc(100vh - 90px);
-  min-height: calc(100svh - 90px);
+  min-height: calc(100dvh - 90px);
   padding: clamp(120px, 14vw, 160px) 0 clamp(48px, 6vw, 72px);
 }
 
@@ -3085,4 +3100,41 @@ main {
   .filter-chip {
     min-height: 42px;
   }
+}
+
+/* Pause control for anything that moves on its own (WCAG 2.2.2). */
+.pause-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.pause-btn:hover {
+  opacity: 1;
+}
+
+.gait-panel .fig-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.film-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.film.is-paused .film-track {
+  animation-play-state: paused;
 }

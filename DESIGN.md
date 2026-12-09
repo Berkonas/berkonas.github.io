@@ -8,18 +8,27 @@ type, even spacing, and nothing added just to look "designed".
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Page background | `--paper` | `#f4f4f2` |
+| Page background | `--paper` | `#f4f4f4` |
 | Dark sections | `--stage` | `#080808` |
 | Text | `--ink` / `--ink-2` / `--muted` | `#0a0a0a` / `#333` / `#666` |
 | Lines | `--line` / `--line-strong` | ink at 10% / 20% |
 | Accent | `--accent` (on dark), `--accent-ink` (on light) | `#e8304b` / `#b22234` |
 | Radius | `--radius-sm` / `--radius` | 6px / 8px. Nothing rounder except round icons. |
 | Spacing | 8px steps | 8, 16, 24, 32, 48, 64, 96 |
+| Type scale | `--fs-xs` … `--fs-2xl` | 0.75, 0.875, 1, 1.125, 1.25, 1.5, 2 rem; headlines use `clamp()` |
+
+Greys are neutral (no warm/cool mix). One accent colour, nothing else.
 
 Red is for state only: links on hover, focus rings, the current page in the
 nav. Never as a glow, a gradient or a decoration.
 
 ## Type
+
+Archivo and IBM Plex Mono are chosen on purpose; never fall back to Inter,
+Roboto, Arial or Open Sans as the main face.
+- `h1–h3` use `text-wrap: balance`, paragraphs `text-wrap: pretty`, so no
+  orphans and no manual `<br>`.
+- No italics anywhere. Emphasis is one weight step up.
 
 - Archivo for everything. Headlines are Archivo at the wide width, one weight
   (600), sentence case. No italic serif "accent word" in a headline.
@@ -39,9 +48,29 @@ nav. Never as a glow, a gradient or a decoration.
 - Photos: show them whole where they are the point (the home photo is never
   cropped). Plain caption under the photo, in sans.
 
+## Copy
+
+Plain and specific. No em dashes, no hype verbs (empower, unlock, seamless,
+cutting-edge), no "Learn more": buttons say where they go ("See my
+projects", "Download CV").
+
+## Layout
+
+Left-aligned copy, not everything centred. Avoid rows of three identical
+cards; the home work grid is one large card plus smaller ones. Concentric
+corners: an inner radius is the outer radius minus the gap.
+Full-height sections use `min-height: 100dvh` (with a `100vh` fallback).
+
+## Accessibility
+
+Header, nav, main and footer landmarks plus a skip link on every page.
+Visible `:focus-visible` ring in the accent. Anything that moves on its own
+(the walking leg, the photo strip) has a Pause button and starts paused under
+`prefers-reduced-motion`. Use IntersectionObserver, not scroll listeners.
+
 ## Never
 
-Glows and coloured light blobs, grid-paper or dot backgrounds, glass blur,
+Gradients (except a chart's fade), glows and coloured light blobs, grid-paper or dot backgrounds, glass blur,
 film grain, faux "drawing sheet" title blocks (Sheet / Rev / Drawn by), a live
 clock or status badge, a giant name wordmark in the footer, intro animations
 that hold back the page, words that fade in one by one, invented numbers.

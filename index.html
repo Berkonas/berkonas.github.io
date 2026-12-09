@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261209b" />
+  <link rel="stylesheet" href="site.css?v=20261209c" />
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
               them move better, affordable enough for the patients, people with disabilities, and clinics that need them most.
             </p>
             <div class="hero-cta" data-enter style="--d: 0.7s">
-              <a class="btn" href="projects.html">See the work <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href="projects.html">See my projects <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn btn-ghost" href="resume.html">Résumé</a>
             </div>
             <dl class="hero-meta" data-enter style="--d: 0.9s">
@@ -103,7 +103,8 @@
           <figure class="gait-panel on-stage" data-reveal="scale">
             <div class="limb" data-limb role="img" aria-label="A prosthetic leg walking on a treadmill, drawn as a field of dots, with live knee and ankle angles and scrolling joint-angle traces"></div>
             <figcaption class="fig-caption">
-              How do we walk? Knee and ankle angles of a powered prosthetic leg, simulated live.
+              <span>How do we walk? Knee and ankle angles of a powered prosthetic leg, simulated live.</span>
+              <button class="pause-btn" type="button" data-limb-pause aria-pressed="false">Pause</button>
             </figcaption>
           </figure>
 
@@ -256,12 +257,15 @@
         <a class="film" href="gallery.html" aria-label="Open the photo gallery" data-reveal="fade">
           <div class="film-track" id="film-track"></div>
         </a>
+        <div class="wrap film-controls">
+          <button class="pause-btn" type="button" data-film-pause aria-pressed="false">Pause photos</button>
+        </div>
       </section>
 
       <section class="contact on-stage" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
           <p class="eyebrow" data-reveal>Contact</p>
-          <h2 class="display" id="contact-title" data-reveal>Let’s build something<br /> together.</h2>
+          <h2 class="display" id="contact-title" data-reveal>Get in touch.</h2>
           <div class="contact-mail" data-reveal>
             <a class="mail-link" href="mailto:berk.kasimcan@vanderbilt.edu">berk.kasimcan@vanderbilt.edu</a>
             <button class="copy-btn" type="button" data-copy="berk.kasimcan@vanderbilt.edu">Copy</button>
@@ -289,7 +293,7 @@
     </footer>
   </div>
 
-  <script src="script.js?v=20261209b" defer></script>
-  <script type="module" src="limb.js?v=20261209b"></script>
+  <script src="script.js?v=20261209c" defer></script>
+  <script type="module" src="limb.js?v=20261209c"></script>
 </body>
 </html>

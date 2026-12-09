@@ -1949,6 +1949,20 @@ function initGrain() {
   document.body.appendChild(grain);
 }
 
+// The photo strip drifts on its own, so it gets a pause button.
+function initFilmPause() {
+  const btn = document.querySelector("[data-film-pause]");
+  const film = document.querySelector(".film");
+  if (!btn || !film) return;
+  const set = (paused) => {
+    film.classList.toggle("is-paused", paused);
+    btn.setAttribute("aria-pressed", String(paused));
+    btn.textContent = paused ? "Play photos" : "Pause photos";
+  };
+  set(prefersReducedMotion());
+  btn.addEventListener("click", () => set(!film.classList.contains("is-paused")));
+}
+
 function initYear() {
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
@@ -1971,6 +1985,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroEntrance();
   setupRevealAnimations();
   initHaptics();
+  initFilmPause();
   syncProjectFromHash();
   window.addEventListener("popstate", syncProjectFromHash);
 });

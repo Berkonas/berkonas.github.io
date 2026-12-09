@@ -561,8 +561,25 @@ function start(host) {
     raf = requestAnimationFrame(frame);
   }
 
+  // Pause button (and reduced motion): the walk holds still on one frame.
+  const pauseBtn = document.querySelector("[data-limb-pause]");
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const syncPause = () => {
+    if (!pauseBtn) return;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+  };
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      syncPause();
+      if (paused) sleep();
+      else wake();
+    });
+  }
+
   function wake() {
-    if (!inView || document.hidden || running) return;
+    if (paused || !inView || document.hidden || running) return;
     running = true;
     lastT = 0;
     raf = requestAnimationFrame(frame);
@@ -578,6 +595,7 @@ function start(host) {
   cell = window.matchMedia("(max-width: 560px)").matches ? 6 : 7;
   resize();
   draw(now());
+  syncPause();
   wake();
   host.classList.add("is-live");
 
