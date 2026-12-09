@@ -310,26 +310,6 @@ function start(host) {
   let enteredAt = 0;
   let onScreen = false;
   const trace = []; // recent { t, knee, ankle, stance }
-  const pointer = { x: 0, y: 0, inside: false, lens: 0 };
-
-  host.addEventListener("pointermove", (e) => {
-    const r = host.getBoundingClientRect();
-    pointer.x = e.clientX - r.left;
-    pointer.y = e.clientY - r.top;
-    pointer.inside = e.pointerType === "mouse" || e.buttons > 0;
-  });
-  host.addEventListener("pointerdown", (e) => {
-    const r = host.getBoundingClientRect();
-    pointer.x = e.clientX - r.left;
-    pointer.y = e.clientY - r.top;
-    pointer.inside = true;
-  });
-  const out = () => (pointer.inside = false);
-  host.addEventListener("pointerleave", out);
-  host.addEventListener("pointerup", (e) => {
-    if (e.pointerType !== "mouse") out();
-  });
-  host.addEventListener("pointercancel", out);
 
   function step(t) {
     const dt = lastT ? Math.min(0.05, t - lastT) : 1 / 60;
@@ -337,7 +317,6 @@ function start(host) {
     if (!enteredAt && onScreen && (hero.classList.contains("is-entered") || t - bootAt > 3)) enteredAt = t;
     phase = (phase + FREQ * dt) % 1;
     walked += STRIDE * FREQ * dt;
-    pointer.lens += ((pointer.inside ? 1 : 0) - pointer.lens) * (1 - Math.exp(-dt * 10));
     const a = angles(phase);
     trace.push({ t, hip: a.hip, knee: a.knee, ankle: a.ankle, stance: a.pct < STANCE });
     while (trace.length && t - trace[0].t > 2.4) trace.shift();
@@ -528,83 +507,6 @@ function start(host) {
     ctx.globalAlpha = 1;
   }
 
-  // The x-ray lens: inside it, the dots give way to the drawing they render.
-  function drawLens(list, pro) {
-    const k = pointer.lens;
-    if (k < 0.02) return;
-    const R = Math.min(84, W * 0.2) * easeOut(k);
-    const { x, y } = pointer;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, R, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.fillStyle = `rgba(${STAGE}, 0.94)`;
-    ctx.fillRect(x - R, y - R, R * 2, R * 2);
-    // Fine construction grid.
-    ctx.strokeStyle = `rgba(${INK}, 0.07)`;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let gx = Math.floor((x - R) / 12) * 12; gx < x + R; gx += 12) {
-      ctx.moveTo(gx + 0.5, y - R);
-      ctx.lineTo(gx + 0.5, y + R);
-    }
-    for (let gy = Math.floor((y - R) / 12) * 12; gy < y + R; gy += 12) {
-      ctx.moveTo(x - R, gy + 0.5);
-      ctx.lineTo(x + R, gy + 0.5);
-    }
-    ctx.stroke();
-    // Outlines of every part, motors in red.
-    list.forEach((s) => {
-      ctx.lineWidth = 1;
-      if (s.kind === "capsule") {
-        capsulePath(ctx, T(s.p0), T(s.p1), s.r0 * scale, s.r1 * scale);
-      } else if (s.kind === "poly") {
-        ctx.beginPath();
-        s.pts.forEach((pt, i) => {
-          const P = T(pt);
-          if (i) ctx.lineTo(P.x, P.y);
-          else ctx.moveTo(P.x, P.y);
-        });
-        ctx.closePath();
-      } else {
-        const C = T(s.c);
-        ctx.beginPath();
-        ctx.arc(C.x, C.y, s.r * scale, 0, Math.PI * 2);
-      }
-      const dim = s.tone !== undefined && s.tone < 0.3;
-      ctx.fillStyle = s.red ? `rgba(${ACCENT}, 0.25)` : `rgba(${INK}, ${dim ? 0.02 : 0.05})`;
-      ctx.fill();
-      ctx.strokeStyle = s.red ? `rgba(${ACCENT}, 0.95)` : `rgba(${INK}, ${dim ? 0.3 : 0.85})`;
-      ctx.stroke();
-    });
-    // Centre lines through the thigh and shank, as on a drawing.
-    ctx.setLineDash([8, 3, 2, 3]);
-    ctx.strokeStyle = `rgba(${ACCENT}, 0.6)`;
-    ctx.beginPath();
-    [[pro.H, pro.K], [pro.K, pro.A]].forEach(([a, b]) => {
-      const A = T(a);
-      const B = T(b);
-      ctx.moveTo(A.x + (A.x - B.x) * 0.12, A.y + (A.y - B.y) * 0.12);
-      ctx.lineTo(B.x + (B.x - A.x) * 0.12, B.y + (B.y - A.y) * 0.12);
-    });
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.restore();
-    ctx.strokeStyle = `rgba(${ACCENT}, ${0.85 * k})`;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(x, y, R, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.font = mono(9);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "alphabetic";
-    const tw = ctx.measureText("DRAWING").width + 10;
-    ctx.fillStyle = `rgba(${STAGE}, ${0.9 * k})`;
-    ctx.fillRect(x - tw / 2, y - R - 17, tw, 14);
-    ctx.fillStyle = `rgba(${ACCENT}, ${0.9 * k})`;
-    ctx.fillText("DRAWING", x, y - R - 6);
-  }
-
   function draw(t, a = angles(phase)) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, Hc);
@@ -627,7 +529,6 @@ function start(host) {
     callout(Ap, rowsY[1], "ANKLE", `${signed(a.ankle)}°`, false, grow(0.12));
 
     drawTraces(t, dataIn);
-    drawLens(list, pro);
   }
 
   // --- Loop --------------------------------------------------------------------

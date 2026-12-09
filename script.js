@@ -1395,7 +1395,7 @@ function initHeroEntrance() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
   const enter = () => requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("is-entered")));
-  playIntro(enter);
+  enter();
 }
 
 // First visit per session: the site is "drafted" on a blueprint sheet, then
@@ -1970,13 +1970,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCopyButtons();
   initHeroEntrance();
   setupRevealAnimations();
-  initNavIndicator();
-  initScrollProgress();
-  initSpotlights();
-  initMagnetic();
-  initGrain();
   initHaptics();
-  initClock();
   syncProjectFromHash();
   window.addEventListener("popstate", syncProjectFromHash);
 });
