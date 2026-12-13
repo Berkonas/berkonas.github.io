@@ -3,6 +3,13 @@ const coursesData = [
     category: "Robotics, Dynamics, and Control",
     courses: [
       {
+        name: "Linear Control Theory (ME 5236)",
+        instructor: "Eric J. Barth (Fall 2026)",
+        school: "Vanderbilt University (Mechanical Engineering)",
+        description:
+          "Classical and modern control of linear systems: transfer functions, root locus, Bode and Nyquist design, then state space with pole placement, observers, LQR, and integral control.",
+      },
+      {
         name: "Robot Devices, Kinematics, Dynamics, and Control (EN.530.646)",
         instructor: "Jin Seob Kim (Fall 2025 offering)",
         school: "Johns Hopkins University (Mechanical Engineering, WSE)",
@@ -73,6 +80,13 @@ const coursesData = [
   {
     category: "Biomechanics, Neuro, and Rehabilitation",
     courses: [
+      {
+        name: "Biomechanics of Human Movement (ME 5890)",
+        instructor: "Karl Zelik (Fall 2026)",
+        school: "Vanderbilt University (Mechanical Engineering)",
+        description:
+          "Problem-based course on how we measure and model movement: kinematics, force, EMG, muscle-tendon dynamics, metabolic and mechanical energy, and bone and muscle mechanics, taught through two open-ended team projects.",
+      },
       {
         name: "Biomechanics of Human Movement (EN.535.667)",
         instructor: "Mohsen Bayat (Fall 2025 offering)",
@@ -226,6 +240,156 @@ const coursesData = [
 ];
 
 const PROJECTS = [
+  {
+    id: "remote-msk-monitoring",
+    category: ["Machine Learning", "Biomechanics", "Wearables", "Research"],
+    title: "Machine Learning for Remote Musculoskeletal Monitoring",
+    subtitle: "The Tibia Project",
+    blurb:
+      "Ph.D. research combining wearable sensing, machine learning, and computational biomechanics to monitor the musculoskeletal system outside the clinic.",
+    cover: "assets/projects/tibia/cover.png",
+    media: [
+      { type: "image", src: "assets/projects/tibia/cover.png", alt: "Line drawing of a tibia with a wearable sensor on the shank, next to acceleration and angular velocity traces with a gap of missing data and an estimated tibial load trace with an uncertainty band" },
+    ],
+    metaLine: "Vanderbilt University | CREATE Lab | August 2026 to present | Advisor: Dr. Karl Zelik",
+    overviewParagraph:
+      "My research brings together machine learning, wearable sensing, and computational biomechanics to make remote musculoskeletal monitoring and rehabilitation more reliable. I develop and evaluate data-driven algorithms for the problems that real-world wearable data brings: incomplete measurements, signal variability, and differences between individuals.",
+    highlights: [
+      "Multimodal processing of wearable sensor data recorded outside the lab",
+      "Predictive modeling and time-series analysis that hold up when measurements are missing or noisy",
+      "Personalized estimation methods that account for individual differences",
+      "Statistical evaluation of how reliable each estimate is",
+    ],
+    why:
+      "More reliable wearable health technology makes rehabilitation more accessible, more personalized, and better informed by data, outside traditional clinical settings.",
+    tech: ["Machine learning", "Wearable sensors", "Time-series analysis", "Computational biomechanics", "Statistics"],
+    mediaNote: "Ongoing doctoral research. Results will be shared as they are published.",
+  },
+  {
+    id: "body-armor-offloading",
+    category: ["Biomechanics", "Wearables", "Research"],
+    title: "Body Armor Offloading Wearable, Version 2.0",
+    blurb:
+      "Helping develop the next version of a lightweight wearable that moves body armor weight off the shoulders and back and onto the hips.",
+    cover: "assets/projects/body-armor/cover.png",
+    media: [
+      { type: "image", src: "assets/projects/body-armor/cover.png", alt: "Line drawing of a torso wearing a plate carrier, with dashed arrows carrying the load down to a belt at the hips" },
+    ],
+    mediaNote: "Illustration only. Version 2.0 details are not public yet.",
+    metaLine: "Vanderbilt University | CREATE Lab | 2026 to present",
+    overviewParagraph:
+      "Back overuse injuries are among the most common in the U.S. Army, and prolonged body armor wear is linked to low back pain. The first version of this device, developed in Karl Zelik's lab, redirects some or all of the armor's weight from the shoulders and back to the hips. It weighs about 2 lb, needs no motors or batteries, and keeps the wearer's full range of movement. In trials with U.S. military veterans, offloading up to 90% of the armor weight gave significant relief and better comfort during standing and walking, with no negative effect on posture or muscle activity.",
+    why:
+      "I am part of the team building version 2.0. The design work is in progress, so details are not public yet. The links below cover the published first version.",
+    tech: ["Biomechanics", "Wearable design", "Human subjects testing", "Ergonomics"],
+    links: [
+      {
+        label: "Vanderbilt news story",
+        url: "https://engineering.vanderbilt.edu/2025/12/01/vanderbilt-engineers-debut-breakthrough-wearable-that-reduces-body-armor-burden/",
+      },
+      {
+        label: "Read the paper (Applied Ergonomics)",
+        url: "https://www.sciencedirect.com/science/article/pii/S0003687025001498",
+      },
+    ],
+  },
+  {
+    id: "cornhole-biomech",
+    category: ["Biomechanics", "Software", "Data"],
+    title: "Cornhole Biomechanics Lab",
+    blurb:
+      "A Mac app that turns a phone video of a cornhole throw into release physics, body mechanics, and coaching evidence.",
+    cover: "assets/projects/cornhole/athlete-summary.png",
+    media: [
+      { type: "image", src: "assets/projects/cornhole/athlete-summary.png", alt: "Athlete summary: scoring tiles, coach focus, and a sortable throw-by-throw comparison" },
+      { type: "image", src: "assets/projects/cornhole/throw-report.png", alt: "Throw report: a plain-language verdict, a stick-figure replay synced to measured events, and release speed, angle, and height with uncertainty" },
+      { type: "image", src: "assets/projects/cornhole/launch-lab.png", alt: "Launch Lab: change release speed, angle, and height to see where the bag lands and how forgiving each release is" },
+      { type: "image", src: "assets/projects/cornhole/release-map.png", alt: "Release map: each throw placed on a hole, board, or off map of release speed against release angle" },
+    ],
+    metaLine: "ME 5890 Biomechanics of Human Movement, Project 1 | Vanderbilt University | Fall 2026",
+    what:
+      "A native macOS app with a Python science engine. A coach imports throw videos, and the app tracks the athlete's body and the bag automatically, then links body, release, flight, and outcome. Every number carries its uncertainty and a reliability grade, and the app never fills a missing value with a guess.",
+    why:
+      "Coaching advice is only as good as the measurement behind it. The app reports a difference between scored and missed throws only when there are enough throws in each group and the effect is larger than measurement noise, so a coach sees evidence instead of a score.",
+    highlights: [
+      "Automatic body tracking (Sports2D and RTMPose) with manual correction, confidence masking, and a zero-phase 6 Hz Butterworth filter",
+      "Physics-gated bag tracking: a candidate is accepted only if it follows a parabola whose downward acceleration is g, so no training data is needed",
+      "Metric scale from gravity: the bag's own fall calibrates pixels per meter",
+      "Release-to-landing model on a regulation board, giving the hole window, landing sensitivity, and a verdict for each throw",
+      "Two-camera takes: side and front recordings synchronized from sound, with board-plane landing results",
+      "Hundreds of automated tests plus a stress test on simulated athletes whose true cause of misses is known",
+    ],
+    tech: ["Swift", "SwiftUI", "Python", "Pose estimation", "Kalman smoothing", "Apple Vision", "Statistics"],
+    links: [
+      { label: "View on GitHub", url: "https://github.com/Berkonas/CornHoleBiomech" },
+    ],
+  },
+  {
+    id: "places",
+    category: ["Software", "Human-Centered Design"],
+    title: "Places: A Personal Places Library for Mac",
+    blurb:
+      "A private, local-first Mac app for saving the places you want to go, logging visits, and ranking the ones you've been to.",
+    cover: "assets/projects/places/cover.png",
+    media: [],
+    what:
+      "A native SwiftUI and SwiftData app for places and experiences worth remembering. It keeps four ideas apart that most trackers blur together: collections (such as Nashville or Washington, D.C.), categories (restaurant, coffee, outdoors), status (want to try or visited), and a full history of visits with dates and notes.",
+    why:
+      "Star ratings drift and stop meaning much. Places ranks what you have been to by asking a few quick \"which was better?\" questions within a category, so scores stay consistent, and it helps decide where to go next from your own saved list.",
+    highlights: [
+      "Comparison-based ranking: a binary search over places with the same feeling in the same category, so even 60 restaurants need at most six questions",
+      "Discover view that narrows the Want to Try list by category, distance, or price, with a Pick for Me button",
+      "Apple Maps matching for photos and hours, plus optional Google Places details with the key kept in the macOS Keychain",
+      "Local-first storage with versioned JSON export and import and no third-party runtime dependencies",
+    ],
+    tech: ["Swift", "SwiftUI", "SwiftData", "MapKit", "macOS 15+"],
+    links: [
+      { label: "View on GitHub", url: "https://github.com/Berkonas/Places" },
+    ],
+  },
+  {
+    id: "migraine-wave",
+    category: ["Healthcare", "Software", "Data", "Human-Centered Design"],
+    title: "MigraineWave: A Private Migraine Journal for Mac",
+    blurb:
+      "A native macOS app for logging migraine episodes, tracking medication use, and exploring recorded patterns over time.",
+    cover: "assets/projects/migraine-app/01-today.jpg",
+    media: [
+      { type: "image", src: "assets/projects/migraine-app/01-today.jpg", alt: "Daily overview: a clear starting point for recent activity, summary metrics, and daily logging." },
+      { type: "image", src: "assets/projects/migraine-app/05-insights.jpg", alt: "Visualize trends: review severity over time and summary statistics across a selected date range." },
+      { type: "image", src: "assets/projects/migraine-app/02-quick-log.jpg", alt: "Record an episode: capture pain severity and context through dedicated logging controls." },
+      { type: "image", src: "assets/projects/migraine-app/03-history.jpg", alt: "Revisit the record: browse and filter earlier entries, then open a record to review its details." },
+      { type: "image", src: "assets/projects/migraine-app/04-medications.jpg", alt: "Medication history: keep medication timing and dose records in a dedicated view." },
+      { type: "image", src: "assets/projects/migraine-app/06-reports-settings.jpg", alt: "Reports and data: prepare a doctor-report PDF and export records for use outside the app." },
+      { type: "youtube", id: "OzfOmHlkw-Y", title: "MigraineWave demo" },
+    ],
+    mediaNote: "Screenshots use fictional demonstration data.",
+    what:
+      "A native Mac app built around a simple workflow: record an episode, add context, and review patterns over time. The Today screen brings recent activity and a severity input into one place, while dedicated History, Medications, and Insights sections support more detailed review.",
+    why:
+      "Instead of scattered notes, MigraineWave organizes severity, timing, possible triggers, duration, and medication use in one calm, private workspace, making records easier to revisit and to summarize for a clinician visit. Its charts summarize what the user entered; they do not diagnose or establish causes.",
+    highlights: [
+      "Daily logging of timestamp and pain severity, with optional symptom, food, activity, trigger, duration, and medication details",
+      "At-a-glance dashboard of recent frequency, average severity, medication use, and commonly recorded triggers",
+      "Searchable, filterable, editable history plus dedicated medication dose records linked to migraine entries",
+      "Insights on severity trends, frequency, time-of-day patterns, triggers, and a calendar view across selectable date ranges",
+      "CSV and JSON export and a printable doctor-report PDF",
+      "Local-only storage on the Mac: no login, cloud sync, analytics, or network calls",
+    ],
+    tech: [
+      "Swift",
+      "SwiftUI",
+      "SwiftData",
+      "Swift Charts",
+      "AppKit",
+      "Swift Package Manager",
+      "macOS 14+",
+    ],
+    links: [
+      { label: "Watch demo", url: "https://youtu.be/OzfOmHlkw-Y" },
+      { label: "View on GitHub", url: "https://github.com/Berkonas/MigraineWave" },
+    ],
+  },
   {
     id: "clinibooth",
     category: ["Healthcare", "Startup", "Prototyping"],
@@ -404,48 +568,6 @@ const PROJECTS = [
     ],
   },
   {
-    id: "migraine-wave",
-    category: ["Healthcare", "Data", "Human-Centered Design"],
-    title: "MigraineWave: A Private Migraine Journal for Mac",
-    blurb:
-      "A native macOS app for logging migraine episodes, tracking medication use, and exploring recorded patterns over time.",
-    cover: "assets/projects/migraine-app/01-today.jpg",
-    media: [
-      { type: "image", src: "assets/projects/migraine-app/01-today.jpg", alt: "Daily overview: a clear starting point for recent activity, summary metrics, and daily logging." },
-      { type: "image", src: "assets/projects/migraine-app/05-insights.jpg", alt: "Visualize trends: review severity over time and summary statistics across a selected date range." },
-      { type: "image", src: "assets/projects/migraine-app/02-quick-log.jpg", alt: "Record an episode: capture pain severity and context through dedicated logging controls." },
-      { type: "image", src: "assets/projects/migraine-app/03-history.jpg", alt: "Revisit the record: browse and filter earlier entries, then open a record to review its details." },
-      { type: "image", src: "assets/projects/migraine-app/04-medications.jpg", alt: "Medication history: keep medication timing and dose records in a dedicated view." },
-      { type: "image", src: "assets/projects/migraine-app/06-reports-settings.jpg", alt: "Reports and data: prepare a doctor-report PDF and export records for use outside the app." },
-      { type: "youtube", id: "OzfOmHlkw-Y", title: "MigraineWave demo" },
-    ],
-    mediaNote: "Screenshots use fictional demonstration data.",
-    what:
-      "A native Mac app built around a simple workflow: record an episode, add context, and review patterns over time. The Today screen brings recent activity and a severity input into one place, while dedicated History, Medications, and Insights sections support more detailed review.",
-    why:
-      "Instead of scattered notes, MigraineWave organizes severity, timing, possible triggers, duration, and medication use in one calm, private workspace, making records easier to revisit and to summarize for a clinician visit. Its charts summarize what the user entered; they do not diagnose or establish causes.",
-    highlights: [
-      "Daily logging of timestamp and pain severity, with optional symptom, food, activity, trigger, duration, and medication details",
-      "At-a-glance dashboard of recent frequency, average severity, medication use, and commonly recorded triggers",
-      "Searchable, filterable, editable history plus dedicated medication dose records linked to migraine entries",
-      "Insights on severity trends, frequency, time-of-day patterns, triggers, and a calendar view across selectable date ranges",
-      "CSV and JSON export and a printable doctor-report PDF",
-      "Local-only storage on the Mac: no login, cloud sync, analytics, or network calls",
-    ],
-    tech: [
-      "Swift",
-      "SwiftUI",
-      "SwiftData",
-      "Swift Charts",
-      "AppKit",
-      "Swift Package Manager",
-      "macOS 14+",
-    ],
-    links: [
-      { label: "Watch demo", url: "https://youtu.be/OzfOmHlkw-Y" },
-    ],
-  },
-  {
     id: "bike-hmm-bikeshare",
     category: ["Machine Learning", "Probabilistic ML", "Data"],
     title: "Uncovering Hidden Mobility Regimes in Capital Bikeshare Data",
@@ -477,7 +599,7 @@ const PROJECTS = [
   },
 ];
 
-const PROJECT_FILTERS = ["All", "Haptics", "Robotics", "Healthcare", "Data", "Machine Learning"];
+const PROJECT_FILTERS = ["All", "Biomechanics", "Haptics", "Robotics", "Healthcare", "Software", "Data", "Machine Learning"];
 
 const GALLERY_IMAGES = [
   { src: "assets/images/gallery/graduation-hackerman-hall.png", alt: "Graduation photo in front of Hackerman Hall" },
@@ -539,6 +661,8 @@ const IMAGE_DIMENSIONS = {
   "images/gallery/haptics-lab-experiment": [1800, 1800],
   "images/gallery/vanderbilt-graduate-school": [1350, 1800],
   "images/profile/IMG_0313": [1440, 1800],
+  "projects/body-armor/cover": [1800, 1350],
+  "projects/tibia/cover": [1800, 1350],
   "projects/bike-hmm/1": [1800, 1203],
   "projects/bike-hmm/2": [1800, 1209],
   "projects/bike-hmm/3": [1800, 916],
@@ -731,11 +855,13 @@ function createCourseCard(course) {
   card.setAttribute("aria-pressed", "false");
   card.setAttribute("aria-label", `Flip card for ${course.name}`);
 
-  const schoolTag = course.school.includes("Johns Hopkins University")
-    ? "JHU"
-    : course.school.includes("George Mason University")
-      ? "GMU"
-      : "School";
+  const schoolTag = course.school.includes("Vanderbilt University")
+    ? "VU"
+    : course.school.includes("Johns Hopkins University")
+      ? "JHU"
+      : course.school.includes("George Mason University")
+        ? "GMU"
+        : "School";
   const { title, code } = splitCourseName(course.name);
 
   const inner = document.createElement("div");
