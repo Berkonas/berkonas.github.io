@@ -247,9 +247,9 @@ const PROJECTS = [
     subtitle: "The Tibia Project",
     blurb:
       "Ph.D. research combining wearable sensing, machine learning, and computational biomechanics to monitor the musculoskeletal system outside the clinic.",
-    cover: "assets/projects/tibia/cover.png",
+    cover: "assets/projects/tibia/title.png",
     media: [
-      { type: "image", src: "assets/projects/tibia/cover.png", alt: "Line drawing of a tibia with a wearable sensor on the shank, next to acceleration and angular velocity traces with a gap of missing data and an estimated tibial load trace with an uncertainty band" },
+      { type: "image", src: "assets/projects/tibia/title.png", alt: "The Tibia Project: machine learning for remote musculoskeletal monitoring. Vanderbilt University, CREATE Lab." },
     ],
     metaLine: "Vanderbilt University | CREATE Lab | August 2026 to present | Advisor: Dr. Karl Zelik",
     overviewParagraph:
@@ -271,11 +271,11 @@ const PROJECTS = [
     title: "Body Armor Offloading Wearable, Version 2.0",
     blurb:
       "Helping develop the next version of a lightweight wearable that moves body armor weight off the shoulders and back and onto the hips.",
-    cover: "assets/projects/body-armor/cover.png",
+    cover: "assets/projects/body-armor/title.png",
     media: [
-      { type: "image", src: "assets/projects/body-armor/cover.png", alt: "Line drawing of a torso wearing a plate carrier, with dashed arrows carrying the load down to a belt at the hips" },
+      { type: "image", src: "assets/projects/body-armor/title.png", alt: "Body Armor 2.0: a wearable that takes body armor weight off the shoulders. Vanderbilt University, CREATE Lab." },
     ],
-    mediaNote: "Illustration only. Version 2.0 details are not public yet.",
+    mediaNote: "Version 2.0 details are not public yet.",
     metaLine: "Vanderbilt University | CREATE Lab | 2026 to present",
     overviewParagraph:
       "The first version of this device, developed in Karl Zelik's lab and published in Applied Ergonomics, redirects some or all of the weight of body armor from the shoulders and back to the hips. It weighs about 2 lb, needs no motors or batteries, and keeps the wearer's full range of movement. In trials with U.S. military veterans, offloading up to 90% of the armor weight gave significant relief and better comfort during standing and walking, with no negative effect on posture or muscle activity. I am part of the team building version 2.0. That work is in progress, so its details are not public yet; the links below cover the first version.",
@@ -684,8 +684,8 @@ const IMAGE_DIMENSIONS = {
   "projects/places-app/04-saved-ranking": [1800, 1160],
   "projects/places-app/05-nashville-map": [1800, 1160],
   "projects/places-app/cover": [1200, 900],
-  "projects/body-armor/cover": [1800, 1350],
-  "projects/tibia/cover": [1800, 1350],
+  "projects/body-armor/title": [1800, 1238],
+  "projects/tibia/title": [1800, 1238],
   "projects/bike-hmm/1": [1800, 1203],
   "projects/bike-hmm/2": [1800, 1209],
   "projects/bike-hmm/3": [1800, 916],
