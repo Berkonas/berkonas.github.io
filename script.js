@@ -2114,7 +2114,56 @@ function initYear() {
   });
 }
 
+
+// Academic CV: animate the <details> sections open and shut. Without
+// JavaScript they still open; with reduced motion they just snap.
+function initCvPanels() {
+  const panels = document.querySelectorAll(".cv-panel");
+  if (!panels.length) return;
+
+  panels.forEach((panel) => {
+    const summary = panel.querySelector("summary");
+    const body = panel.querySelector(".cv-panel-body");
+    panel.querySelectorAll(".cv-item").forEach((item, i) => item.style.setProperty("--i", i));
+    let anim = null;
+
+    summary.addEventListener("click", (event) => {
+      if (prefersReducedMotion() || !body.animate) return;
+      event.preventDefault();
+      if (anim) anim.cancel();
+      const opening = !panel.open;
+      const start = panel.open ? body.offsetHeight : 0;
+      if (opening) {
+        panel.classList.add("is-opening");
+        panel.open = true;
+      }
+      const end = opening ? body.offsetHeight : 0;
+      anim = body.animate({ height: [`${start}px`, `${end}px`] }, {
+        duration: Math.min(520, 220 + Math.abs(end - start) * 0.25),
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      });
+      if (opening) requestAnimationFrame(() => panel.classList.remove("is-opening"));
+      anim.onfinish = () => {
+        anim = null;
+        if (!opening) panel.open = false;
+      };
+    });
+  });
+
+  // A link like resume.html#cv-research opens that section.
+  const openFromHash = () => {
+    const target = location.hash && document.querySelector(`.cv-panel#${CSS.escape(location.hash.slice(1))}`);
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+  };
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initCvPanels();
   document.querySelectorAll("img[srcset]").forEach(watchImageSharpness);
   initMobileNav();
   initYear();
