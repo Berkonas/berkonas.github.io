@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261213a" />
+  <link rel="stylesheet" href="site.css?v=20261213b" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,15 +56,23 @@
       <section class="wrap page-head">
         <p class="eyebrow" data-reveal>Curriculum vitae</p>
         <h1 class="display" data-reveal>Academic CV.</h1>
-        <p class="lede" data-reveal>Experience, research, teaching, and service, newest first. The full CV is at the bottom of the page as a PDF.</p>
+        <p class="lede" data-reveal>Open any section below for the details, newest first, or go straight to the full CV.</p>
+        <div class="resume-actions cv-top-actions" data-reveal>
+          <a class="btn resume-download" href="assets/Kasimcan_Berk_CV.pdf" download>Download CV (PDF) <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#cv-pdf">See the full CV below</a>
+        </div>
       </section>
 
-      <section class="wrap cv-section" aria-labelledby="cv-experience">
-        <div class="cv-head">
-          <h2 class="h2" id="cv-experience" data-reveal>Experience</h2>
-          
-        </div>
-        <ol class="cv-list" data-reveal>
+      <section class="wrap cv-panels" aria-label="CV sections" data-reveal>
+        <details class="cv-panel" id="cv-experience">
+          <summary>
+            <span class="cv-panel-title">Experience</span>
+            <span class="cv-panel-preview">The ONE Campaign, Chadwick’s Fitness</span>
+            <span class="cv-panel-count">2 roles</span>
+            <span class="cv-panel-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="cv-panel-body">
+        <ol class="cv-list">
             <li class="cv-item">
               <span class="cv-date">2026–now</span>
               <div>
@@ -83,14 +91,17 @@
               </div>
             </li>
         </ol>
-      </section>
-
-      <section class="wrap cv-section" aria-labelledby="cv-research">
-        <div class="cv-head">
-          <h2 class="h2" id="cv-research" data-reveal>Research and industry</h2>
-          <p class="cv-lede" data-reveal>Labs and companies I worked with before Vanderbilt.</p>
-        </div>
-        <ol class="cv-list" data-reveal>
+          </div>
+        </details>
+        <details class="cv-panel" id="cv-research">
+          <summary>
+            <span class="cv-panel-title">Research and industry</span>
+            <span class="cv-panel-preview">Harvard, Johns Hopkins, Michigan, Otago, and more, before Vanderbilt</span>
+            <span class="cv-panel-count">8 places</span>
+            <span class="cv-panel-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="cv-panel-body">
+        <ol class="cv-list">
             <li class="cv-item">
               <span class="cv-date">2025</span>
               <div>
@@ -148,14 +159,17 @@
               </div>
             </li>
         </ol>
-      </section>
-
-      <section class="wrap cv-section" aria-labelledby="cv-teaching">
-        <div class="cv-head">
-          <h2 class="h2" id="cv-teaching" data-reveal>Teaching and mentorship</h2>
-          
-        </div>
-        <ol class="cv-list" data-reveal>
+          </div>
+        </details>
+        <details class="cv-panel" id="cv-teaching">
+          <summary>
+            <span class="cv-panel-title">Teaching and mentorship</span>
+            <span class="cv-panel-preview">Teaching assistant at Vanderbilt and George Mason, research and Honors College mentoring</span>
+            <span class="cv-panel-count">4 roles</span>
+            <span class="cv-panel-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="cv-panel-body">
+        <ol class="cv-list">
             <li class="cv-item">
               <span class="cv-date">2026–now</span>
               <div>
@@ -187,14 +201,17 @@
               </div>
             </li>
         </ol>
-      </section>
-
-      <section class="wrap cv-section" aria-labelledby="cv-service">
-        <div class="cv-head">
-          <h2 class="h2" id="cv-service" data-reveal>Service and leadership</h2>
-          
-        </div>
-        <ol class="cv-list" data-reveal>
+          </div>
+        </details>
+        <details class="cv-panel" id="cv-service">
+          <summary>
+            <span class="cv-panel-title">Service and leadership</span>
+            <span class="cv-panel-preview">MEGA, Graduate Student Council, Science Policy Group, American Society of Biomechanics</span>
+            <span class="cv-panel-count">4 roles</span>
+            <span class="cv-panel-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="cv-panel-body">
+        <ol class="cv-list">
             <li class="cv-item">
               <span class="cv-date">2026–now</span>
               <div>
@@ -224,6 +241,8 @@
               </div>
             </li>
         </ol>
+          </div>
+        </details>
       </section>
 
       <section class="wrap cv-section cv-full" aria-labelledby="cv-pdf">
@@ -258,6 +277,6 @@
       </div>
     </footer>
   </div>
-  <script src="script.js?v=20261213a" defer></script>
+  <script src="script.js?v=20261213b" defer></script>
 </body>
 </html>
