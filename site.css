@@ -2661,6 +2661,18 @@ main {
   mask-image: linear-gradient(90deg, #000 70%, transparent);
 }
 
+.is-ongoing:not(.is-degree) .bar {
+  background: linear-gradient(90deg, rgb(var(--blue-rgb) / 0.7) var(--p), transparent var(--p)),
+    repeating-linear-gradient(90deg, rgb(var(--blue-rgb) / 0.4) 0 6px, transparent 6px 10px);
+}
+
+.chart-note {
+  position: relative;
+  margin: 18px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--on-stage-2);
+}
+
 .row-date {
   justify-self: end;
   font-family: var(--font-mono);
@@ -3137,4 +3149,100 @@ main {
 
 .film.is-paused .film-track {
   animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   Academic CV: dated lists before the PDF
+   -------------------------------------------------------------------------- */
+
+.cv-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 24px clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+
+.cv-section .h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+}
+
+.cv-lede {
+  margin: 12px 0 0;
+  max-width: 22em;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-item {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cv-date {
+  padding-top: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-item h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.cv-org {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.cv-item p:not(.cv-org) {
+  margin: 10px 0 0;
+  max-width: 40em;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.cv-item .inline-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+}
+
+.cv-full {
+  display: block;
+  padding-top: clamp(16px, 3vw, 32px);
+}
+
+.cv-full .resume-head {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 860px) {
+  .cv-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cv-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
 }
